@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa";
 import axios from 'axios';
 
 let BASE_URL = "https://api.freecurrencyapi.com/v1/latest";
-let API_KEY ="fca_live_oFCDa8FkAtPAH2Gbl7ahZNVj2UXHawabnLl6DoYc"
+const API_KEY = import.meta.env.VITE_CURRENCY_API_KEY;
 
 
 
