@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa";
 import axios from "axios";
 
 let BASE_URL = "https://api.freecurrencyapi.com/v1/latest";
-let API_KEY = "fca_live_oFCDa8FkAtPAH2Gbl7ahZNVj2UXHawabnLl6DoYc";
+const API_KEY = import.meta.env.VITE_CURRENCY_API_KEY;
 
 export const Currency = () => {
   const [amount, setAmount] = useState(0);
@@ -12,6 +12,7 @@ export const Currency = () => {
   const [result, setResult] = useState(0);
 
   const exchange = async () => {
+    if (!API_KEY) return;
     try {
       if (amount > 0) {
         const response = await axios.get(
@@ -24,12 +25,14 @@ export const Currency = () => {
         setResult(null);
       }
     } catch (error) {
-      console.error("Döviz kurunu alırken hata oluştu:", error);
+      console.error("Döviz kurunu alırken hata oluştu:", error.message);
     }
   };
   useEffect(() => {
     exchange();
   }, [amount, fromCurrency, toCurrency]);
+
+  if (!API_KEY) return <p role="alert">Set VITE_CURRENCY_API_KEY to load exchange rates.</p>;
 
   return (
     <div className="currency-div">

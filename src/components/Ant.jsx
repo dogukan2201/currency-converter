@@ -6,7 +6,7 @@ import axios from "axios";
 const { Option } = Select;
 
 const BASE_URL = "https://api.freecurrencyapi.com/v1/latest";
-const API_KEY = "fca_live_oFCDa8FkAtPAH2Gbl7ahZNVj2UXHawabnLl6DoYc";
+const API_KEY = import.meta.env.VITE_CURRENCY_API_KEY;
 
 export const Ant = () => {
   const [amount, setAmount] = useState(0);
@@ -15,6 +15,7 @@ export const Ant = () => {
   const [result, setResult] = useState(0);
 
   const exchange = async () => {
+    if (!API_KEY) return;
     try {
       if (amount > 0) {
         const response = await axios.get(
@@ -27,13 +28,15 @@ export const Ant = () => {
         setResult(0);
       }
     } catch (error) {
-      console.error("Error fetching exchange rate:", error);
+      console.error("Error fetching exchange rate:", error.message);
     }
   };
 
   useEffect(() => {
     exchange();
   }, [amount, fromCurrency, toCurrency]);
+
+  if (!API_KEY) return <p role="alert">Set VITE_CURRENCY_API_KEY to load exchange rates.</p>;
 
   return (
     <div>
